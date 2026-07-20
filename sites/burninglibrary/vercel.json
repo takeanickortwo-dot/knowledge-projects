@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/bl", "dest": "/BurningLibrary_WinUtility.ps1" },
+    { "src": "/win", "dest": "/BurningLibrary_WinUtility.ps1" }
+  ],
+  "headers": [
+    {
+      "source": "/BurningLibrary_WinUtility.ps1",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ]
+}

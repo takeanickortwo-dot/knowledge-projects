@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAKEANICKORTWO — Link Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-hover: #1a1a25;
+            --border: #2a2a3a;
+            --border-hover: #3a3a50;
+            --text: #e8e8f0;
+            --text-muted: #7a7a90;
+            --accent: #00d4ff;
+            --accent-glow: rgba(0, 212, 255, 0.15);
+            --accent2: #ff6b35;
+            --accent3: #7c3aed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-30px) translateX(20px); opacity: 0.6; }
+            50% { transform: translateY(-60px) translateX(-10px); opacity: 0.2; }
+            75% { transform: translateY(-30px) translateX(30px); opacity: 0.5; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(124, 58, 237, 0.1);
+            border: 3px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .username {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .handle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.75rem;
+            background: rgba(0, 212, 255, 0.08);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .verified svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--accent3));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .link-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            transform: translateX(4px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(0, 212, 255, 0.1);
+        }
+
+        .link-card:hover::before {
+            opacity: 1;
+        }
+
+        .link-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .link-icon.dab { color: #ff6b35; }
+        .link-icon.security { color: #00d4ff; }
+        .link-icon.history { color: #f59e0b; }
+        .link-icon.flashpoint { color: #ef4444; }
+        .link-icon.wisdom { color: #10b981; }
+        .link-icon.epic { color: #8b5cf6; }
+        .link-icon.lossless { color: #ec4899; }
+        .link-icon.utility { color: #06b6d4; }
+
+        .link-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .link-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .link-card:hover .link-arrow {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin: 1.5rem 0 0.75rem;
+            padding-left: 0.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer a:hover {
+            opacity: 1;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .container { padding: 0 0.5rem; }
+            .username { font-size: 1.5rem; }
+            .link-card { padding: 0.875rem 1rem; }
+            .link-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+        }
+
+        /* Click ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+        <div class="profile">
+            <div class="avatar">T</div>
+            <h1 class="username">TAKEANICKORTWO</h1>
+            <p class="handle">@takeanickortwo</p>
+            <div class="verified">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                Verified Hub
+            </div>
+        </div>
+
+        <div class="section-label">Tools & Utilities</div>
+        <div class="links-grid">
+            <a href="https://notanotherdabninja.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon dab">⏱</div>
+                <div class="link-content">
+                    <div class="link-title">Dab Timer</div>
+                    <div class="link-desc">Precision timing for the perfect dab</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://antievedrop.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon security">🛡</div>
+                <div class="link-content">
+                    <div class="link-title">AntiEvedrop</div>
+                    <div class="link-desc">Windows 11 Security & QOL Tool</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="#" class="link-card" onclick="copyToClipboard(this, 'powershell -Command "Start-Process powershell -Verb runAs"')">
+                <div class="link-icon utility">⚡</div>
+                <div class="link-content">
+                    <div class="link-title">Admin PowerShell</div>
+                    <div class="link-desc">Copy-paste command to run locally</div>
+                </div>
+                <div class="link-arrow" id="copy-icon">📋</div>
+            </a>
+        </div>
+
+        <div class="section-label">Knowledge & Media</div>
+        <div class="links-grid">
+            <a href="https://historicsynposium.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon history">📜</div>
+                <div class="link-content">
+                    <div class="link-title">Historic Symposium</div>
+                    <div class="link-desc">Ancient wisdom & philosophical discourse</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://newoldwisdom.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon wisdom">🧠</div>
+                <div class="link-content">
+                    <div class="link-title">New Old Wisdom</div>
+                    <div class="link-desc">Timeless insights for modern minds</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://losslesstrimoncs.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon lossless">🎵</div>
+                <div class="link-content">
+                    <div class="link-title">Lossless Trimonics</div>
+                    <div class="link-desc">Audio processing & music tools</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="section-label">Global Monitoring</div>
+        <div class="links-grid">
+            <a href="https://globalflashpoint.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon flashpoint">🌍</div>
+                <div class="link-content">
+                    <div class="link-title">Global Flashpoint</div>
+                    <div class="link-desc">World news, war monitoring & economics</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://silly-treacle-7a448d.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon flashpoint">📊</div>
+                <div class="link-content">
+                    <div class="link-title">Flashpoint Dashboard</div>
+                    <div class="link-desc">Real-time data visualization</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="section-label">Community</div>
+        <div class="links-grid">
+            <a href="https://epicdabber.netlify.app/" class="link-card" target="_blank" rel="noopener">
+                <div class="link-icon epic">🔥</div>
+                <div class="link-content">
+                    <div class="link-title">Epic Dabber</div>
+                    <div class="link-desc">The ultimate dabbing experience</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <span class="pulse-dot"></span>All systems operational<br>
+            Built with intention · <a href="https://github.com/takeanickortwo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(element, text) {
+            event.preventDefault();
+            navigator.clipboard.writeText(text).then(() => {
+                const icon = element.querySelector('.link-arrow');
+                const original = icon.textContent;
+                icon.textContent = '✓';
+                icon.style.color = '#10b981';
+
+                // Ripple effect
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const rect = element.getBoundingClientRect();
+                ripple.style.left = (event.clientX - rect.left) + 'px';
+                ripple.style.top = (event.clientY - rect.top) + 'px';
+                element.appendChild(ripple);
+
+                setTimeout(() => {
+                    icon.textContent = original;
+                    icon.style.color = '';
+                    ripple.remove();
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            });
+        }
+
+        // Staggered entrance animation for links
+        document.querySelectorAll('.link-card').forEach((card, index) => {
+            card.style.animationDelay = (0.1 * index) + 's';
+        });
+    </script>
+</body>
+</html>
