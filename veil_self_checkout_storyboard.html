@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE VEIL IS SELF-CHECKOUT — Production Board</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    background: #0a0a0a;
+    color: #e8e6e3;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+  }
+  .header p {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #141414;
+    border-radius: 8px;
+    border: 1px solid #222;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e8e6e3;
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .legend {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #141414;
+    border-radius: 6px;
+    border-left: 3px solid #444;
+  }
+  .scene-card {
+    background: #141414;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .scene-card:hover {
+    border-color: #555;
+    background: #1a1a1a;
+    transform: translateX(4px);
+  }
+  .scene-card.active {
+    border-color: #666;
+    background: #1a1a1a;
+  }
+  .scene-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-footage { background: #2d1b4e; color: #c9a0dc; }
+  .badge-voice { background: #1b3a2d; color: #7dd3a0; }
+  .badge-text { background: #3a1b1b; color: #d3a07d; }
+  .badge-audio { background: #1b2d3a; color: #7da0d3; }
+  .badge-data { background: #3a3a1b; color: #d3d07d; }
+  .scene-time {
+    font-size: 13px;
+    color: #888;
+    font-weight: bold;
+  }
+  .chapter-marker {
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .scene-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f0f0f0;
+    margin-bottom: 8px;
+  }
+  .scene-desc {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+  }
+  .progress-bar {
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #e8e6e3;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .detail-panel {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #333;
+    animation: fadeIn 0.3s ease;
+  }
+  .detail-panel.show { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .quote {
+    font-style: italic;
+    color: #999;
+    border-left: 3px solid #444;
+    padding-left: 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #222;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: #777; }
+  .detail-value { color: #ccc; text-align: right; max-width: 60%; }
+  .asset-list {
+    margin-top: 12px;
+    padding: 12px;
+    background: #0f0f0f;
+    border-radius: 6px;
+  }
+  .asset-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #777;
+    padding: 4px 0;
+  }
+  .asset-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status-needed { background: #d3a07d; }
+  .status-pending { background: #666; }
+  .status-ready { background: #7dd3a0; }
+  .tech-specs {
+    margin-top: 24px;
+    padding: 20px;
+    background: #141414;
+    border-radius: 8px;
+    border: 1px solid #222;
+  }
+  .tech-specs h3 {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+    color: #777;
+  }
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #444;
+    font-size: 11px;
+    border-top: 1px solid #222;
+    margin-top: 40px;
+  }
+  .expand-hint {
+    font-size: 11px;
+    color: #555;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .spec-grid { grid-template-columns: 1fr; }
+    .scene-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>THE VEIL IS SELF-CHECKOUT</h1>
+    <p>Production Bible — Interactive Storyboard</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">10-11</span>
+      <span class="stat-label">Min Runtime</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">24</span>
+      <span class="stat-label">FPS</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Scenes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">-23</span>
+      <span class="stat-label">LUFS</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong style="color:#e8e6e3;">Click any scene to expand details.</strong> 
+    Warm documentary grade (5600K) | No music for first 90s | Sources burned into frame
+  </div>
+
+  <!-- SCENE 0 -->
+  <div class="scene-card" onclick="toggle(this, 'scene0')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-footage">Footage</span>
+        <span class="badge badge-audio">Silence</span>
+      </div>
+      <span class="scene-time">0:00–0:55</span>
+    </div>
+    <div class="chapter-marker">Scene 0 — Pre-Production</div>
+    <div class="scene-title">COLD OPEN — THE SELF-CHECKOUT CORRAL</div>
+    <div class="scene-desc">Vertical phone footage. Fluorescent buzz. One worker, six machines. 60 seconds of discomfort. No narrator. No music.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:8%"></div></div>
+    <div class="detail-panel" id="scene0">
+      <div class="quote">"Please take your items." — Machine voice, repeated at 15s and 20s. Hold until 55s.</div>
+      <div class="detail-row"><span class="detail-label">Format</span><span class="detail-value">Vertical 1080×1920, letterboxed to 16:9</span></div>
+      <div class="detail-row"><span class="detail-label">Color</span><span class="detail-value">Fluorescent cool (4200K), slight green cast</span></div>
+      <div class="detail-row"><span class="detail-label">Audio</span><span class="detail-value">Camera phone audio, uncompressed fluorescent buzz</span></div>
+      <div class="detail-row"><span class="detail-label">Location</span><span class="detail-value">24-hour grocery, 11:30 PM, mid-sized US city</span></div>
+      <div class="detail-row"><span class="detail-label">Legal</span><span class="detail-value">No visible faces, no store branding, no badges</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>iPhone 13 Pro footage (night corral)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Worker silhouette (symbol, not person)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 1.5 -->
+  <div class="scene-card" onclick="toggle(this, 'scene1-5')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-voice">Voice</span>
+        <span class="badge badge-audio">ElevenLabs</span>
+      </div>
+      <span class="scene-time">0:55–1:00</span>
+    </div>
+    <div class="chapter-marker">Scene 1.5 — Voiceover Capture</div>
+    <div class="scene-title">THE VOICE ENTERS</div>
+    <div class="scene-desc">ElevenLabs Voice Design: female, British accent 0.8, soft-spoken, Virginia inflections, Asian-British warmth. Two-pass capture.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+    <div class="detail-panel" id="scene1-5">
+      <div class="quote">"There's a woman who works the self-checkout near my place..."</div>
+      <div class="detail-row"><span class="detail-label">Voice</span><span class="detail-value">Female, British accent 0.8, soft-spoken, warm</span></div>
+      <div class="detail-row"><span class="detail-label">Stability</span><span class="detail-value">0.75</span></div>
+      <div class="detail-row"><span class="detail-label">Similarity Boost</span><span class="detail-value">0.85</span></div>
+      <div class="detail-row"><span class="detail-label">Style</span><span class="detail-value">0.6</span></div>
+      <div class="detail-row"><span class="detail-label">Pacing</span><span class="detail-value">Unhurried, friend-to-friend</span></div>
+      <div class="detail-row"><span class="detail-label">Processing</span><span class="detail-value">iZotope RX 10 → -23 LUFS → room tone added</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>ElevenLabs API key (rotate before use)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Rough pass + clarity pass</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Kitchen room tone recording</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene-card" onclick="toggle(this, 'scene2')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-text">Text Card</span>
+        <span class="badge badge-voice">Narration</span>
+      </div>
+      <span class="scene-time">1:00–2:45</span>
+    </div>
+    <div class="chapter-marker">Scene 2 — Chapter 1</div>
+    <div class="scene-title">MISSING TOM</div>
+    <div class="scene-desc">MySpace archival footage → modern infinite scroll. The company store analogy. Coal country identity. Text card: 5.7 billion people online.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+    <div class="detail-panel" id="scene2">
+      <div class="quote">"I loved the internet, man. MySpace. Tom. My buddy Tom—everybody's buddy."</div>
+      <div class="detail-row"><span class="detail-label">MySpace Source</span><span class="detail-value">archive.org/web/20060823033442/myspace.com</span></div>
+      <div class="detail-row"><span class="detail-label">Capture</span><span class="detail-value">OBS Studio, 1920×1080, pixelation preserved</span></div>
+      <div class="detail-row"><span class="detail-label">Modern Feed</span><span class="detail-value">Self-captured infinite scroll, anonymized</span></div>
+      <div class="detail-row"><span class="detail-label">Text Card</span><span class="detail-value">5.7 billion people online — ITU / World Bank 2023</span></div>
+      <div class="detail-row"><span class="detail-label">Black Screen</span><span class="detail-value">2 seconds (reset after "I miss Tom.")</span></div>
+      <div class="detail-row"><span class="detail-label">Drone Entry</span><span class="detail-value">1:30 — sustained low note, -24dB</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>Internet Archive MySpace capture</div>
+        <div class="asset-item"><span class="asset-status status-needed"></span>Modern feed screen recording</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Diegetic audio: modem/dial-up foley</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene-card" onclick="toggle(this, 'scene3')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-data">Dashboard</span>
+        <span class="badge badge-text">Data</span>
+      </div>
+      <span class="scene-time">2:45–5:00</span>
+    </div>
+    <div class="chapter-marker">Scene 3 — Chapter 2</div>
+    <div class="scene-title">THE RECEIPTS</div>
+    <div class="scene-desc">Globalist Pulse dashboard walkthrough. Numbers burned into frame with corner credits. Marx via Michael Sugrue. Yacht/penthouse stock footage graded cold.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+    <div class="detail-panel" id="scene3">
+      <div class="quote">"Three thousand two hundred dollars. That's the median human. Half the species lives on less."</div>
+      <div class="detail-row"><span class="detail-label">Dashboard</span><span class="detail-value">globalflashpoint.netlify.app (self-captured)</span></div>
+      <div class="detail-row"><span class="detail-label">Claim 1</span><span class="detail-value">$106T US obligations — TreasuryDirect + unfunded</span></div>
+      <div class="detail-row"><span class="detail-label">Claim 2</span><span class="detail-value">$3,200 global median — World Bank PPP</span></div>
+      <div class="detail-row"><span class="detail-label">Claim 3</span><span class="detail-value">Gini 0.485 — US Census / World Bank</span></div>
+      <div class="detail-row"><span class="detail-label">Claim 4</span><span class="detail-value">Food share: SA 24%, Asia 28% — FAO / Pulse</span></div>
+      <div class="detail-row"><span class="detail-label">Stock Footage</span><span class="detail-value">Yacht + penthouse, CC0, graded cold/lonely</span></div>
+      <div class="detail-row"><span class="detail-label">Text Card</span><span class="detail-value">the machine runs on my consent.</span></div>
+      <div class="detail-row"><span class="detail-label">Piano Entry</span><span class="detail-value">4:50 — three notes, -26dB, hope texture</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>Dashboard screen recording</div>
+        <div class="asset-item"><span class="asset-status status-needed"></span>Stock footage (yacht, penthouse)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Corner credits for all 4 claims</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene-card" onclick="toggle(this, 'scene4')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-footage">Archival</span>
+        <span class="badge badge-text">Derealization</span>
+      </div>
+      <span class="scene-time">5:00–6:30</span>
+    </div>
+    <div class="chapter-marker">Scene 4 — Chapter 3</div>
+    <div class="scene-title">THE SOLSTICE THAT WASN'T</div>
+    <div class="scene-desc">December 2012 news montage → Appalachian sunrise. Plato's cave. Machine elves. Socrates and humility. The scenic route.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+    <div class="detail-panel" id="scene4">
+      <div class="quote">"A whole civilization hallucinated an ending—on schedule, together—and then quietly pretended it hadn't."</div>
+      <div class="detail-row"><span class="detail-label">News Montage</span><span class="detail-value">Public broadcast footage, 4-5 clips, 15s total</span></div>
+      <div class="detail-row"><span class="detail-label">Search Terms</span><span class="detail-value">"Mayan calendar 2012 news" + "Dec 21 2012 broadcast"</span></div>
+      <div class="detail-row"><span class="detail-label">Sunrise</span><span class="detail-value">Self-shot, Virginia hills, iPhone 13 Pro, 24fps</span></div>
+      <div class="detail-row"><span class="detail-label">Text Card</span><span class="detail-value">derealization. — DSM-5 concept</span></div>
+      <div class="detail-row"><span class="detail-label">Freeze Frame</span><span class="detail-value">1.5s at "machine elves" line + dry chuckle</span></div>
+      <div class="detail-row"><span class="detail-label">Quote</span><span class="detail-value">"I never let my education get in the way of my learning" — Twain (attrib.)</span></div>
+      <div class="detail-row"><span class="detail-label">Guitar Entry</span><span class="detail-value">5:45 — barely audible, -27dB</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>YouTube/Archive.org 2012 news footage</div>
+        <div class="asset-item"><span class="asset-status status-needed"></span>Appalachian sunrise (self-shot)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Diegetic chuckle recording</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene-card" onclick="toggle(this, 'scene5')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-footage">Gameplay</span>
+        <span class="badge badge-footage">Chinatown</span>
+      </div>
+      <span class="scene-time">6:30–8:00</span>
+    </div>
+    <div class="chapter-marker">Scene 5 — Chapter 4</div>
+    <div class="scene-title">THE SAME SQUAD</div>
+    <div class="scene-desc">Squad shooter gameplay (Ukrainian + Russian teammates). Chinatown warmth. Marx on false consciousness. The human interest. First warm grade in video.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+    <div class="detail-panel" id="scene5">
+      <div class="quote">"I played on the same squad as a Ukrainian and a Russian. Enemy fighters. Real war. That very hour."</div>
+      <div class="detail-row"><span class="detail-label">Game</span><span class="detail-value">Squad-based shooter, revive mechanic, anonymized</span></div>
+      <div class="detail-row"><span class="detail-label">Capture</span><span class="detail-value">OBS, 1080p 60fps, downscaled to 24fps</span></div>
+      <div class="detail-row"><span class="detail-label">Grading</span><span class="detail-value">Warm gold tint (cooperation = hope)</span></div>
+      <div class="detail-row"><span class="detail-label">Chinatown</span><span class="detail-value">Self-shot or CC0, dusk, steam, lanterns</span></div>
+      <div class="detail-row"><span class="detail-label">Text Card</span><span class="detail-value">the end of the world = the end of the arrangement.</span></div>
+      <div class="detail-row"><span class="detail-label">Marx Quote</span><span class="detail-value">"Alleged interest of one group against another is an illusion" — via Michael Sugrue</span></div>
+      <div class="detail-row"><span class="detail-label">Piano</span><span class="detail-value">More prominent, -22dB (warmest drone moment)</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>Gameplay footage (revive mechanic)</div>
+        <div class="asset-item"><span class="asset-status status-needed"></span>Chinatown footage (self-shot or stock)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Diegetic: game pings + street ambience</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6 -->
+  <div class="scene-card" onclick="toggle(this, 'scene6')">
+    <div class="scene-header">
+      <div class="badges">
+        <span class="badge badge-footage">Bookend</span>
+        <span class="badge badge-text">Closing</span>
+      </div>
+      <span class="scene-time">8:00–9:00+</span>
+    </div>
+    <div class="chapter-marker">Scene 6 — Close</div>
+    <div class="scene-title">PLEASE TAKE YOUR ITEMS</div>
+    <div class="scene-desc">Return to self-checkout. Worker smiles. Freeze frame. Cave = self-checkout. No subscribe card. No outro music. 5 seconds of black silence.</div>
+    <div class="expand-hint">Click to expand technical details →</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="detail-panel" id="scene6">
+      <div class="quote">"The cave has no warden. The cave is self-checkout. We scan each other. We bag our own chains."</div>
+      <div class="detail-row"><span class="detail-label">Footage</span><span class="detail-value">Same corral, different take, camera-holder speaks</span></div>
+      <div class="detail-row"><span class="detail-label">Action</span><span class="detail-value">Worker smiles (small, real). Freeze 4s.</span></div>
+      <div class="detail-row"><span class="detail-label">Machine Voice</span><span class="detail-value">"Please take your items." — distant, fading, 2s</span></div>
+      <div class="detail-row"><span class="detail-label">Black Screen</span><span class="detail-value">2s after machine voice, drone fades out</span></div>
+      <div class="detail-row"><span class="detail-label">Sources Card</span><span class="detail-value">treasurydirect.gov · noaa.gov · worldbank.org · fao.org</span></div>
+      <div class="detail-row"><span class="detail-label">Honesty Card</span><span class="detail-value">everything else is one man's word.</span></div>
+      <div class="detail-row"><span class="detail-label">Final Black</span><span class="detail-value">5 seconds of complete silence. No subscribe. No sting.</span></div>
+      <div class="asset-list">
+        <div class="asset-item"><span class="asset-status status-needed"></span>Second self-checkout take (worker smile)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Machine voice capture (diegetic)</div>
+        <div class="asset-item"><span class="asset-status status-pending"></span>Drone fade-out composition</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-specs">
+    <h3>Technical Specifications</h3>
+    <div class="spec-grid">
+      <div>Video: 1080p H.264, 12 Mbps, 24fps</div>
+      <div>Audio: 48kHz/24-bit AAC, 320kbps, -23 LUFS</div>
+      <div>Color: Rec. 709, 5600K warm, 2.4 gamma</div>
+      <div>Subtitles: Burned-in, Courier, 48pt, white/black</div>
+      <div>Aspect Ratio: 16:9 with intentional negative space</div>
+      <div>Music: Drone enters at 1:30 (-24dB), piano at 4:50 (-26dB)</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    THE VEIL IS SELF-CHECKOUT — Production Bible<br>
+    Vernacular Economics Documentary | 10-11 Min Runtime | No Subscribe Card
+  </div>
+
+</div>
+
+<script>
+function toggle(card, id) {
+  const panel = document.getElementById(id);
+  const allPanels = document.querySelectorAll('.detail-panel');
+  const allCards = document.querySelectorAll('.scene-card');
+
+  // Close all others
+  allPanels.forEach(p => { if (p.id !== id) p.classList.remove('show'); });
+  allCards.forEach(c => { if (c !== card) c.classList.remove('active'); });
+
+  // Toggle current
+  panel.classList.toggle('show');
+  card.classList.toggle('active');
+
+  // Update hint text
+  const hint = card.querySelector('.expand-hint');
+  if (panel.classList.contains('show')) {
+    hint.textContent = 'Click to collapse ↑';
+  } else {
+    hint.textContent = 'Click to expand technical details →';
+  }
+}
+</script>
+
+</body>
+</html>

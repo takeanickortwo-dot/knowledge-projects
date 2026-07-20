@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Knowledge Bunker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a1a1a;
+    color: #e0d5c1;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  h1 {
+    color: #c4a882;
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+  .subtitle {
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 15px;
+  }
+  #searchInput {
+    width: 100%;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #e0d5c1;
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  #searchInput:focus { border-color: #8b7355; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  .tab-btn {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: #e0d5c1;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #3a3a3a; }
+  .tab-btn.active {
+    background: #5c4a3a;
+    border-color: #8b7355;
+    color: #c4a882;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .cat-header {
+    color: #c4a882;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 4px;
+  }
+  .item {
+    margin-bottom: 6px;
+    padding-left: 10px;
+    border-left: 2px solid #444;
+    transition: border-color 0.2s;
+  }
+  .item:hover { border-left-color: #8b7355; }
+  .copy-btn {
+    margin-left: 6px;
+    padding: 1px 6px;
+    background: #3a3a3a;
+    border: 1px solid #555;
+    border-radius: 3px;
+    color: #aaa;
+    font-size: 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-btn:hover { background: #4a4a4a; color: #e0d5c1; }
+  #copyFeedback {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #5c4a3a;
+    color: #e0d5c1;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: none;
+    z-index: 100;
+  }
+  code {
+    background: #2a2a2a;
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: #c4a882;
+  }
+  b { color: #c4a882; }
+</style>
+</head>
+<body>
+
+<h1>ANCIENT KNOWLEDGE BUNKER</h1>
+<p class="subtitle">No algorithms. No modernity. Just sources.</p>
+
+<input type="text" id="searchInput" placeholder="Search topics, authors, regions..." onkeyup="filterAll()">
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('all')">ALL</button>
+  <button class="tab-btn" onclick="showTab('primary')">PRIMARY SOURCES</button>
+  <button class="tab-btn" onclick="showTab('scholars')">KEY SCHOLARS</button>
+  <button class="tab-btn" onclick="showTab('free')">FREE DIGITAL LIBRARIES</button>
+  <button class="tab-btn" onclick="showTab('setup')">BROWSER SETUP</button>
+  <button class="tab-btn" onclick="showTab('reading')">READING LIST</button>
+</div>
+
+<div id="all" class="panel active">
+  <div class="cat-header">START HERE (The Anti-Modern Trinity)</div>
+  <div class="item">&bull; <b>Graeber & Wengrow</b> &mdash; <i>The Dawn of Everything</i> (destroys the standard narrative of civilization&#39;s &quot;progress&quot;)</div>
+  <div class="item">&bull; <b>James C. Scott</b> &mdash; <i>Against the Grain</i> (why people actually resisted cities and states)</div>
+  <div class="item">&bull; <b>Ren&eacute; Girard</b> &mdash; <i>Violence and the Sacred</i> (religion as crowd control, the scapegoat mechanism)</div>
+
+  <div class="cat-header">MESOPOTAMIA &amp; ANUNNAKI (Real Sources)</div>
+  <div class="item">&bull; <b>ETCSL</b> &mdash; Electronic Text Corpus of Sumerian Literature (Oxford, searchable) <button class="copy-btn" onclick="copyText('etcsl.orinst.ox.ac.uk')">COPY URL</button></div>
+  <div class="item">&bull; <b>CDLI</b> &mdash; Cuneiform Digital Library Initiative (UCLA, photos + translations) <button class="copy-btn" onclick="copyText('cdli.ucla.edu')">COPY URL</button></div>
+  <div class="item">&bull; <b>Samuel Noah Kramer</b> &mdash; <i>Sumerian Mythology</i> (1961, the classic)</div>
+  <div class="item">&bull; <b>Thorkild Jacobsen</b> &mdash; <i>The Treasures of Darkness</i> (Mesopotamian religion)</div>
+  <div class="item">&bull; <b>Epic of Gilgamesh</b> (Andrew George translation = scholarly standard)</div>
+  <div class="item">&bull; <b>Enuma Elish</b> (Babylonian creation)</div>
+  <div class="item">&bull; <b>Eridu Genesis</b> (Sumerian flood story, precursor to Noah)</div>
+  <div class="item">&bull; <b>Atrahasis</b> (Akkadian flood epic)</div>
+  <div class="item">&bull; <b>Zecharia Sitchin</b> = NOT accepted by Assyriologists. Anunnaki = Mesopotamian deities, not aliens.</div>
+
+  <div class="cat-header">ANCIENT EGYPT (Your Must-Have)</div>
+  <div class="item">&bull; <b>Pyramid Texts</b> (oldest religious texts, c. 2350 BCE, Unas&#39;s pyramid)</div>
+  <div class="item">&bull; <b>Book of the Dead</b> (Papyrus of Ani, British Museum digital)</div>
+  <div class="item">&bull; <b>Instruction of Ptahhotep</b> (wisdom lit, c. 2400 BCE)</div>
+  <div class="item">&bull; <b>Tale of Sinuhe</b> (Middle Kingdom narrative)</div>
+  <div class="item">&bull; <b>Hymn to the Aten</b> (Akhenaten&#39;s monotheistic experiment)</div>
+  <div class="item">&bull; <b>Admonitions of Ipuwer</b> (social chaos text, parallels to Exodus)</div>
+  <div class="item">&bull; <b>James Henry Breasted</b> &mdash; <i>Ancient Records of Egypt</i> (5 vols, foundational)</div>
+  <div class="item">&bull; <b>Erik Hornung</b> &mdash; <i>Conceptions of God in Ancient Egypt</i> (apophatic theology &mdash; &quot;Amun&quot; = the Hidden/Concealed)</div>
+  <div class="item">&bull; <b>Jan Assmann</b> &mdash; <i>The Mind of Egypt</i></div>
+  <div class="item">&bull; <b>Toby Wilkinson</b> &mdash; <i>Writings of Ancient Egypt</i></div>
+
+  <div class="cat-header">MESOAMERICA (Maximum Info)</div>
+  <div class="item">&bull; <b>Maya &mdash; Popol Vuh</b> (Christenson = scholarly; Tedlock = poetic)</div>
+  <div class="item">&bull; <b>Maya &mdash; Dresden Codex</b> (astronomical masterpiece, SLUB Dresden digital) <button class="copy-btn" onclick="copyText('sachsen.digital')">COPY URL</button></div>
+  <div class="item">&bull; <b>Maya &mdash; Books of Chilam Balam</b> (colonial-period Maya chronicles)</div>
+  <div class="item">&bull; <b>Aztec &mdash; Florentine Codex</b> (Sahag&uacute;n, 12 vols, Nahuatl/Spanish) <button class="copy-btn" onclick="copyText('wdl.org')">COPY URL</button></div>
+  <div class="item">&bull; <b>Aztec &mdash; Broken Spears</b> (Le&oacute;n-Portilla, indigenous accounts of conquest)</div>
+  <div class="item">&bull; <b>Aztec &mdash; Cantares Mexicanos</b> (songs of sorrow)</div>
+  <div class="item">&bull; <b>Inca &mdash; Royal Commentaries</b> (Garcilaso de la Vega, son of Inca princess + conquistador)</div>
+  <div class="item">&bull; <b>Inca &mdash; Huarochir&iacute; Manuscript</b> (Quechua religious text, 16th c.)</div>
+  <div class="item">&bull; <b>Inca &mdash; Guaman Poma</b> &mdash; <i>First New Chronicle and Good Government</i> (1615, illustrated)</div>
+  <div class="item">&bull; <b>Inca &mdash; Father Bernab&eacute; Cobo</b> &mdash; <i>History of the Inca Empire</i> (17th c., based on lost sources)</div>
+  <div class="item">&bull; <b>Michael Coe</b> &mdash; <i>The Maya</i> (standard textbook)</div>
+  <div class="item">&bull; <b>Linda Schele &amp; Peter Mathews</b> &mdash; <i>The Code of Kings</i> (hieroglyphic decipherment)</div>
+  <div class="item">&bull; <b>Miguel Le&oacute;n-Portilla</b> &mdash; <i>Aztec Thought and Culture</i></div>
+  <div class="item">&bull; <b>Gary Urton</b> &mdash; <i>Signs of the Inka Khipu</i> (quipu decipherment)</div>
+
+  <div class="cat-header">EARLY JUDAISM / CHRISTIANITY (Allegory &amp; Control)</div>
+  <div class="item">&bull; <b>Epic of Gilgamesh</b> (flood, serpent, plant of life &mdash; pre-Noah)</div>
+  <div class="item">&bull; <b>Enuma Elish</b> (creation from chaos, divine kingship)</div>
+  <div class="item">&bull; <b>Baal Cycle</b> (Ugaritic, dying-and-rising god)</div>
+  <div class="item">&bull; <b>Egyptian Book of the Dead</b> (judgment, resurrection)</div>
+  <div class="item">&bull; <b>Psalms</b> (chaoskampf imagery borrowed from Canaanite religion)</div>
+  <div class="item">&bull; <b>Gospel of Thomas</b> (Nag Hammadi, apophatic Jesus)</div>
+  <div class="item">&bull; <b>Corpus Hermeticum</b> (Greco-Egyptian wisdom, parallels to John)</div>
+  <div class="item">&bull; <b>Dead Sea Scrolls</b> (Essene community, variant texts)</div>
+  <div class="item">&bull; <b>Jon D. Levenson</b> &mdash; <i>Death and Resurrection of the Beloved Son</i></div>
+  <div class="item">&bull; <b>Thomas L. Thompson</b> &mdash; <i>The Mythic Past</i> (biblical archaeology critique)</div>
+  <div class="item">&bull; <b>Elaine Pagels</b> &mdash; <i>The Gnostic Gospels</i> (why texts were excluded)</div>
+  <div class="item">&bull; <b>Bart Ehrman</b> &mdash; <i>Lost Scriptures</i></div>
+  <div class="item">&bull; <b>St. George</b> &mdash; composite figure, dragon-slaying predates Christianity (Mithras, Horus, Perseus). Crusades-era cult. <i>The Golden Legend</i> (Jacobus de Voragine)</div>
+  <div class="item">&bull; <b>St. Nicholas</b> &mdash; 4th c. bishop of Myra (Turkey). Gift-giving merged with Germanic Yule/Odin. <i>The Real Saint Nicholas</i> (Adam English)</div>
+
+  <div class="cat-header">INDIA / HINDUISM / BUDDHISM / TAO</div>
+  <div class="item">&bull; <b>Rigveda</b> (c. 1500&ndash;1200 BCE, oldest hymns) <button class="copy-btn" onclick="copyText('sacred-texts.com/hin/rigveda')">COPY URL</button></div>
+  <div class="item">&bull; <b>Upanishads</b> (Brihadaranyaka: <i>neti neti</i> &mdash; &quot;not this, not this&quot; = apophatic) <button class="copy-btn" onclick="copyText('sacred-texts.com/hin/upan')">COPY URL</button></div>
+  <div class="item">&bull; <b>Bhagavad Gita</b> (Krishna/Arjuna dialogue)</div>
+  <div class="item">&bull; <b>Laws of Manu</b> (social/religious code)</div>
+  <div class="item">&bull; <b>Tripitaka / Pali Canon</b> (earliest Buddhist texts)</div>
+  <div class="item">&bull; <b>Dhammapada</b> (Buddha&#39;s sayings)</div>
+  <div class="item">&bull; <b>Heart Sutra</b> (emptiness doctrine)</div>
+  <div class="item">&bull; <b>Lotus Sutra</b> (Mahayana, universal Buddhahood)</div>
+  <div class="item">&bull; <b>Tibetan Book of the Dead</b> (Bardo Thodol, consciousness between death and rebirth)</div>
+  <div class="item">&bull; <b>Daodejing</b> (Tao Te Ching &mdash; &quot;The Tao that can be told is not the eternal Tao&quot;)</div>
+  <div class="item">&bull; <b>Zhuangzi</b> (Wu Wei, effortless action)</div>
+  <div class="item">&bull; <b>I Ching</b> (Book of Changes)</div>
+  <div class="item">&bull; <b>Wabi-Sabi</b> &mdash; Japanese aesthetic (imperfection, impermanence). <i>Wabi-Sabi for Artists, Designers, Poets &amp; Philosophers</i> (Leonard Koren)</div>
+  <div class="item">&bull; <b>Shankara</b> &mdash; <i>Crest Jewel of Discrimination</i> (Advaita Vedanta)</div>
+  <div class="item">&bull; <b>Nagarjuna</b> &mdash; <i>Mulamadhyamakakarika</i> (Buddhist emptiness)</div>
+
+  <div class="cat-header">IRAN / EURASIA / MIDDLE EAST</div>
+  <div class="item">&bull; <b>Behistun Inscription</b> (Darius I, trilingual)</div>
+  <div class="item">&bull; <b>Avesta</b> (Zoroastrian, especially the Gathas = Zoroaster&#39;s own hymns)</div>
+  <div class="item">&bull; <b>Herodotus</b> &mdash; <i>The Histories</i> Book 1 (Persia through Greek eyes)</div>
+  <div class="item">&bull; <b>Ctesias</b> &mdash; <i>Persica</i> (lost, fragments preserved &mdash; alternative to Herodotus)</div>
+  <div class="item">&bull; <b>Shahnameh</b> (Ferdowsi, 11th c., epic Persian history)</div>
+  <div class="item">&bull; <b>Rubaiyat of Omar Khayyam</b> (Sufi-infused)</div>
+  <div class="item">&bull; <b>Richard N. Frye</b> &mdash; <i>The Heritage of Persia</i></div>
+  <div class="item">&bull; <b>Maria Brosius</b> &mdash; <i>The Persians: An Introduction</i></div>
+  <div class="item">&bull; <b>Touraj Daryaee</b> &mdash; <i>Sasanian Persia: The Rise and Fall of an Empire</i></div>
+
+  <div class="cat-header">NORTH AFRICA</div>
+  <div class="item">&bull; <b>Sallust</b> &mdash; <i>The Jugurthine War</i> (Rome vs. Numidia, exposes Senate corruption)</div>
+  <div class="item">&bull; <b>Livy</b> &mdash; <i>History of Rome</i> (Punic Wars, Numidian alliances)</div>
+  <div class="item">&bull; <b>Pliny the Elder</b> &mdash; <i>Natural History</i> (North African geography, flora, fauna)</div>
+  <div class="item">&bull; <b>Procopius</b> &mdash; <i>Wars</i> (Vandalic War, Byzantine reconquest)</div>
+  <div class="item">&bull; <b>Susan Raven</b> &mdash; <i>Rome in Africa</i></div>
+  <div class="item">&bull; <b>David Cherry</b> &mdash; <i>Frontier and Society in Roman North Africa</i></div>
+
+  <div class="cat-header">EMERSON / WELLS / TOLKIEN</div>
+  <div class="item">&bull; <b>Emerson</b> &mdash; &quot;The Over-Soul&quot; (apophatic theology in American dress), &quot;Self-Reliance&quot;, &quot;The Transcendentalist&quot;. Journals (20 vols, Hindu/Upanishad influence)</div>
+  <div class="item">&bull; <b>H.G. Wells</b> &mdash; <i>The Outline of History</i> (universal history, scientific materialist), <i>A Short History of the World</i>, <i>The Time Machine</i> (class stratification as evolution), <i>The War of the Worlds</i> (imperialism inverted)</div>
+  <div class="item">&bull; <b>Tolkien</b> &mdash; <i>The Silmarillion</i> (creation myths, fall narratives, Eru Il&uacute;vatar = the Unnamed), <i>On Fairy-Stories</i> (sub-creation theory)</div>
+
+  <div class="cat-header">APOPHATIC / ANTI-CONTROL PHILOSOPHY</div>
+  <div class="item">&bull; <b>Pseudo-Dionysius</b> &mdash; <i>The Mystical Theology</i> (free online)</div>
+  <div class="item">&bull; <b>Meister Eckhart</b> &mdash; <i>Selected Writings</i> (Penguin Classics)</div>
+  <div class="item">&bull; <b>The Cloud of Unknowing</b> (14th c. English, anonymous)</div>
+  <div class="item">&bull; <b>Karl Marx</b> &mdash; <i>Critique of Hegel&#39;s Philosophy of Right</i> (religion as opium)</div>
+  <div class="item">&bull; <b>Michel Foucault</b> &mdash; <i>Discipline and Punish</i> (power/knowledge)</div>
+  <div class="item">&bull; <b>Walter Benjamin</b> &mdash; <i>Theses on the Philosophy of History</i></div>
+  <div class="item">&bull; <b>Eric Voegelin</b> &mdash; <i>The New Science of Politics</i> (political theology)</div>
+  <div class="item">&bull; <b>Giorgio Agamben</b> &mdash; <i>Homo Sacer</i> (sovereign power, bare life)</div>
+  <div class="item">&bull; <b>Joseph Campbell</b> &mdash; <i>The Hero with a Thousand Faces</i> (allegory across cultures)</div>
+  <div class="item">&bull; <b>Mircea Eliade</b> &mdash; <i>The Myth of the Eternal Return</i> (or <i>Cosmos and History</i>)</div>
+  <div class="item">&bull; <b>Karen Armstrong</b> &mdash; <i>A History of God</i> (Judaism, Christianity, Islam evolution)</div>
+</div>
+
+<div id="primary" class="panel">
+  <div class="cat-header">PRIMARY SOURCES BY REGION</div>
+  <div class="item"><b>MESOPOTAMIA:</b> ETCSL (etcsl.orinst.ox.ac.uk), CDLI (cdli.ucla.edu), Epic of Gilgamesh, Enuma Elish, Eridu Genesis, Atrahasis</div>
+  <div class="item"><b>EGYPT:</b> Pyramid Texts, Book of the Dead, Instruction of Ptahhotep, Tale of Sinuhe, Hymn to the Aten, Rosetta Stone, Admonitions of Ipuwer</div>
+  <div class="item"><b>LEVANT:</b> Ugaritic Baal Cycle, Epic of Gilgamesh, Hebrew Bible (comparative), Gospel of Thomas, Nag Hammadi Library, Dead Sea Scrolls</div>
+  <div class="item"><b>IRAN:</b> Behistun Inscription, Avesta (Gathas), Herodotus Histories Book 1, Ctesias Persica (fragments), Shahnameh</div>
+  <div class="item"><b>INDIA:</b> Rigveda, Upanishads, Bhagavad Gita, Dhammapada, Heart Sutra, Pali Canon, Laws of Manu</div>
+  <div class="item"><b>CHINA:</b> Daodejing, Zhuangzi, I Ching, Analects of Confucius</div>
+  <div class="item"><b>MAYA:</b> Popol Vuh, Dresden Codex, Madrid Codex, Paris Codex, Books of Chilam Balam</div>
+  <div class="item"><b>AZTEC:</b> Florentine Codex, Broken Spears, Codex Aubin, Cantares Mexicanos, Bernal Diaz &mdash; <i>True History of the Conquest</i></div>
+  <div class="item"><b>INCA:</b> Royal Commentaries (Garcilaso), Huarochiri Manuscript, Guaman Poma &mdash; <i>First New Chronicle</i>, Cobo &mdash; <i>History of the Inca Empire</i></div>
+  <div class="item"><b>NORTH AFRICA:</b> Sallust&#39;s Jugurthine War, Livy, Procopius, Pliny the Elder</div>
+  <div class="item"><b>GREECE/ROME:</b> Herodotus, Thucydides, Livy, Sallust, Pliny the Elder, Tacitus, Strabo</div>
+  <div class="item"><b>APOPHATIC:</b> Pseudo-Dionysius &mdash; <i>Mystical Theology</i>, Meister Eckhart, Cloud of Unknowing, Daodejing, Upanishads</div>
+</div>
+
+<div id="scholars" class="panel">
+  <div class="cat-header">KEY SCHOLARS &amp; THEIR WORKS</div>
+  <div class="item"><b>Archaeology / Deep History:</b> David Graeber, David Wengrow, James C. Scott, Klaus Schmidt (Gobekli Tepe), Jacques Cauvin (<i>Birth of the Gods</i>)</div>
+  <div class="item"><b>Mesopotamia:</b> Samuel Noah Kramer, Thorkild Jacobsen, Stephanie Dalley, Andrew George (Gilgamesh)</div>
+  <div class="item"><b>Egypt:</b> James Henry Breasted, Erik Hornung, Jan Assmann, Toby Wilkinson, E.A. Wallis Budge (dated but complete)</div>
+  <div class="item"><b>Maya:</b> Michael Coe, Linda Schele, Peter Mathews, Allen Christenson (Popol Vuh), Dennis Tedlock</div>
+  <div class="item"><b>Aztec:</b> Miguel Leon-Portilla, Bernardino de Sahagun, James Lockhart (Nahuatl)</div>
+  <div class="item"><b>Inca:</b> Gary Urton (quipu), Garcilaso de la Vega, John Rowe, Catherine Julien</div>
+  <div class="item"><b>Comparative Religion:</b> Mircea Eliade, Joseph Campbell, Rene Girard, Jon Levenson, Elaine Pagels, Bart Ehrman, Thomas L. Thompson</div>
+  <div class="item"><b>Iran:</b> Richard N. Frye, Maria Brosius, Touraj Daryaee, A. Shapur Shahbazi</div>
+  <div class="item"><b>North Africa:</b> Susan Raven, David Cherry, Brent Shaw</div>
+  <div class="item"><b>Anti-Imperialism:</b> Eduardo Galeano, Walter Rodney, Aime Cesaire, Frantz Fanon, Michel Foucault</div>
+  <div class="item"><b>Apophatic / Philosophy:</b> Pseudo-Dionysius, Meister Eckhart, Nagarjuna, Shankara, Laozi, Zhuangzi, Emerson</div>
+</div>
+
+<div id="free" class="panel">
+  <div class="cat-header">FREE DIGITAL LIBRARIES (No Paywalls)</div>
+  <div class="item">&bull; <b>Internet Archive</b> (archive.org) &mdash; millions of books, out-of-print archaeology <button class="copy-btn" onclick="copyText('archive.org')">COPY</button></div>
+  <div class="item">&bull; <b>Project Gutenberg</b> (gutenberg.org) &mdash; classics <button class="copy-btn" onclick="copyText('gutenberg.org')">COPY</button></div>
+  <div class="item">&bull; <b>Sacred Texts Archive</b> (sacred-texts.com) &mdash; religious/mythological from all traditions <button class="copy-btn" onclick="copyText('sacred-texts.com')">COPY</button></div>
+  <div class="item">&bull; <b>Perseus Digital Library</b> (perseus.tufts.edu) &mdash; Greek, Roman, Arabic texts <button class="copy-btn" onclick="copyText('perseus.tufts.edu')">COPY</button></div>
+  <div class="item">&bull; <b>ETCSL</b> (etcsl.orinst.ox.ac.uk) &mdash; Sumerian literature <button class="copy-btn" onclick="copyText('etcsl.orinst.ox.ac.uk')">COPY</button></div>
+  <div class="item">&bull; <b>CDLI</b> (cdli.ucla.edu) &mdash; cuneiform photos + translations <button class="copy-btn" onclick="copyText('cdli.ucla.edu')">COPY</button></div>
+  <div class="item">&bull; <b>World Digital Library</b> (wdl.org) &mdash; UNESCO primary sources <button class="copy-btn" onclick="copyText('wdl.org')">COPY</button></div>
+  <div class="item">&bull; <b>JSTOR Open</b> (jstor.org/open) &mdash; free academic articles <button class="copy-btn" onclick="copyText('jstor.org/open')">COPY</button></div>
+  <div class="item">&bull; <b>Academia.edu</b> &mdash; scholar preprints <button class="copy-btn" onclick="copyText('academia.edu')">COPY</button></div>
+  <div class="item">&bull; <b>ResearchGate</b> &mdash; full papers sometimes <button class="copy-btn" onclick="copyText('researchgate.net')">COPY</button></div>
+  <div class="item">&bull; <b>Digital Public Library of America</b> (dp.la) <button class="copy-btn" onclick="copyText('dp.la')">COPY</button></div>
+  <div class="item">&bull; <b>Oriental Institute (Chicago)</b> (oi.uchicago.edu) &mdash; digital papyri collections <button class="copy-btn" onclick="copyText('oi.uchicago.edu')">COPY</button></div>
+  <div class="item">&bull; <b>British Museum</b> (britishmuseum.org) &mdash; digital collections <button class="copy-btn" onclick="copyText('britishmuseum.org')">COPY</button></div>
+  <div class="item">&bull; <b>Smithsonian Open Access</b> (si.edu/openaccess) <button class="copy-btn" onclick="copyText('si.edu/openaccess')">COPY</button></div>
+  <div class="item">&bull; <b>Google Books (Preview)</b> (books.google.com) &mdash; partial previews, good for discovery <button class="copy-btn" onclick="copyText('books.google.com')">COPY</button></div>
+  <div class="item">&bull; <b>HathiTrust Digital Library</b> (hathitrust.org) &mdash; public domain books <button class="copy-btn" onclick="copyText('hathitrust.org')">COPY</button></div>
+  <div class="item">&bull; <b>LibGen / Anna&#39;s Archive</b> &mdash; comprehensive shadow library (use at own discretion)</div>
+</div>
+
+<div id="setup" class="panel">
+  <div class="cat-header">BRAVE BROWSER SETUP (Algorithm-Free)</div>
+  <div class="item">1. <b>Settings &rarr; Search engine</b> &rarr; Set to DuckDuckGo or Startpage</div>
+  <div class="item">2. <b>Settings &rarr; Brave Shields</b> &rarr; Block everything (ads, trackers, fingerprinting)</div>
+  <div class="item">3. <b>Settings &rarr; Privacy and security</b> &rarr; Disable Brave Rewards, News, VPN ads</div>
+  <div class="item">4. <b>Extensions to install:</b></div>
+  <div class="item">   &bull; Zotero Connector (save sources directly to reference manager)</div>
+  <div class="item">   &bull; SingleFile (save entire web pages as HTML)</div>
+  <div class="item">   &bull; Bypass Paywalls Clean (GitHub &mdash; access academic articles)</div>
+  <div class="item">   &bull; uBlock Origin (backup to Brave Shields)</div>
+  <div class="item">5. <b>Search operators to use in Brave/DuckDuckGo:</b></div>
+  <div class="item">   &bull; <code>site:.edu</code> or <code>site:.ac.uk</code> = academic only</div>
+  <div class="item">   &bull; <code>filetype:pdf</code> = papers and books</div>
+  <div class="item">   &bull; <code>intitle:"primary sources"</code> = specific document types</div>
+  <div class="item">   &bull; <code>-site:pinterest.com -site:quora.com -site:reddit.com</code> = filter garbage</div>
+  <div class="item">   &bull; <code>"author name" filetype:pdf site:.edu</code> = targeted academic finds</div>
+  <div class="item">6. <b>YouTube strategy (algorithm-free):</b></div>
+  <div class="item">   &bull; Use Invidious instances (invidious.snopyta.org, y.com.sb, vid.puffyan.us) &mdash; no tracking</div>
+  <div class="item">   &bull; Subscribe ONLY to chosen channels. Never click &quot;Recommended&quot;</div>
+  <div class="item">   &bull; Download with yt-dlp for offline viewing (zero algorithm)</div>
+  <div class="item">   &bull; Search specific scholars: &quot;David Wengrow&quot;, &quot;Graham Hancock&quot;, &quot;Brien Foerster&quot;, &quot;John Hawks&quot;, &quot;Randall Carlson&quot;</div>
+  <div class="item">7. <b>RSS for new scholarship (no algorithms):</b></div>
+  <div class="item">   &bull; Use Feedly or Inoreader</div>
+  <div class="item">   &bull; Subscribe to journal feeds: Journal of Near Eastern Studies, Antiquity, Journal of Archaeological Science</div>
+  <div class="item">   &bull; University press blogs (Oxford, Cambridge, Chicago)</div>
+  <div class="item">8. <b>Bookmark folders to create:</b></div>
+  <div class="item">   &bull; Pre-History | Mesopotamia | Egypt | Levant | Iran | India | China | Mediterranean | Americas | Eurasia | Philosophy | Scholars</div>
+</div>
+
+<div id="reading" class="panel">
+  <div class="cat-header">CURATED READING PATH</div>
+  <div class="item"><b>PHASE 1: Destroy the Narrative</b></div>
+  <div class="item">1. Graeber &amp; Wengrow &mdash; <i>The Dawn of Everything</i></div>
+  <div class="item">2. James C. Scott &mdash; <i>Against the Grain</i></div>
+  <div class="item">3. Mircea Eliade &mdash; <i>The Myth of the Eternal Return</i></div>
+  <div class="item"><b>PHASE 2: The Sources</b></div>
+  <div class="item">4. Kramer &mdash; <i>Sumerian Mythology</i></div>
+  <div class="item">5. Hornung &mdash; <i>Conceptions of God in Ancient Egypt</i></div>
+  <div class="item">6. Christenson &mdash; <i>Popol Vuh</i></div>
+  <div class="item">7. Leon-Portilla &mdash; <i>Aztec Thought and Culture</i></div>
+  <div class="item"><b>PHASE 3: The Apophatic Resistance</b></div>
+  <div class="item">8. Pseudo-Dionysius &mdash; <i>The Mystical Theology</i></div>
+  <div class="item">9. Meister Eckhart &mdash; <i>Selected Writings</i></div>
+  <div class="item">10. Daodejing (Red Pine or Ursula Le Guin translation)</div>
+  <div class="item">11. Upanishads (Brihadaranyaka &mdash; <i>neti neti</i>)</div>
+  <div class="item">12. Emerson &mdash; <i>The Essential Writings</i> (Modern Library)</div>
+  <div class="item"><b>PHASE 4: The Control Mechanism</b></div>
+  <div class="item">13. Rene Girard &mdash; <i>Violence and the Sacred</i></div>
+  <div class="item">14. Foucault &mdash; <i>Discipline and Punish</i></div>
+  <div class="item">15. Walter Benjamin &mdash; <i>Theses on the Philosophy of History</i></div>
+  <div class="item"><b>PHASE 5: The Anti-Imperialist Frame</b></div>
+  <div class="item">16. Eduardo Galeano &mdash; <i>Open Veins of Latin America</i></div>
+  <div class="item">17. Walter Rodney &mdash; <i>How Europe Underdeveloped Africa</i></div>
+  <div class="item">18. Frantz Fanon &mdash; <i>The Wretched of the Earth</i></div>
+  <div class="item"><b>PHASE 6: The Fiction That Sees Truth</b></div>
+  <div class="item">19. H.G. Wells &mdash; <i>The Outline of History</i></div>
+  <div class="item">20. Tolkien &mdash; <i>The Silmarillion</i> + <i>On Fairy-Stories</i></div>
+  <div class="item">21. Joseph Campbell &mdash; <i>The Hero with a Thousand Faces</i></div>
+  <div class="item">22. Karen Armstrong &mdash; <i>A History of God</i></div>
+</div>
+
+<div id="copyFeedback">Copied to clipboard!</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const fb = document.getElementById('copyFeedback');
+    fb.style.display = 'block';
+    setTimeout(() => fb.style.display = 'none', 1500);
+  });
+}
+
+function filterAll() {
+  const term = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(term) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.cat-header').forEach(h => {
+    const nextItems = [];
+    let el = h.nextElementSibling;
+    while (el && !el.classList.contains('cat-header')) {
+      if (el.classList.contains('item')) nextItems.push(el);
+      el = el.nextElementSibling;
+    }
+    const anyVisible = nextItems.some(i => i.style.display !== 'none');
+    h.style.display = anyVisible ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>

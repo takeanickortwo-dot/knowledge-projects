@@ -1,0 +1,21 @@
+﻿Source File,Went Into,How I Used It
+`expand symp.txt`,Site 1,"6-phase symposium structure, 12 characters, dialogue previews"
+`advert post.txt`,Site 1,6 ad campaign angles with platform/format tags
+`burninglibrary-ads.md`,Site 1,"Ad creative copy, targeting strategy"
+`!DOCTYPE html.txt`,Site 1,"Production guide, scene breakdowns, equipment list"
+`deepseek_html_20260717_e41acf.html`,Site 1,"Metadata, technical specs, license info"
+`deepseek_text_20260717_a58003.txt`,Site 1,"Reading list curation, book descriptions"
+`deepseek_xml_20260717_16735e.xml`,Site 1,Structured data for scene cards and character tags
+`ancient_knowledge_bunker.html`,Site 2,"Primary sources, scholars, libraries, browser setup, reading paths"
+`ancient_knowledge_bunker(1).html`,Site 2,"Duplicate/backup data, cross-referenced for completeness"
+`index.html` (pulse),Site 3,"Regional data structure, metric cards, feed layout"
+`pulse.html`,Site 3,"Dashboard UI patterns, status indicators, grid system"
+`deepseek_html_20260715_f8b778.html`,Site 3,"Global metrics, planet stats, data visualization"
+`deepseek_python_20260715_b1510b.py`,Site 3,"Data source logic, API integration patterns"
+`deepseek_python_20260715_6be06b.py`,Site 3,"Feed simulation, auto-refresh mechanics"
+`requirements.txt`,Site 4,Dependency list for Triminator setup
+`ba.sh`,Site 4,Bash setup script reference for installation
+`triminator.py`,Site 4,"Feature extraction, shortcut mapping, workflow documentation"
+`deepseek_bash_20260715_2f8bec.sh`,Site 4,"FFmpeg integration, lossless export logic"
+`deepseek_bash_20260715_2589ce.sh`,Site 4,Build/packaging scripts for distribution
+`cold.mp4`,Site 5,"Media asset reference, archive item placeholder"

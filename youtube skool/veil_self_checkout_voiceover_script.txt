@@ -1,0 +1,163 @@
+# THE VEIL IS SELF-CHECKOUT
+## Complete Voiceover Script with Timing Cues
+## ElevenLabs Voice Design: Female, British accent 0.8, soft-spoken, warm, Virginia inflections
+## Delivery: Unhurried, friend-to-friend, preserve natural stumbles
+## Audio: -23 LUFS, room tone added, iZotope RX 10 noise reduction
+
+================================================================================
+SCENE 0 — COLD OPEN: THE SELF-CHECKOUT CORRAL
+Timestamp: 0:00–0:55
+================================================================================
+
+[NO NARRATION — 55 seconds of silence]
+
+[Visual: Vertical phone footage, fluorescent buzz, one worker, six machines]
+[Machine voice at 0:15]: "Please take your items."
+[Machine voice at 0:20]: "Please take your items."
+[Hold until 0:55. The discomfort is the hook.]
+
+================================================================================
+SCENE 1.5 — VOICEOVER ENTERS
+Timestamp: 0:55–1:00
+================================================================================
+
+[Voiceover begins at 0:55. Fluorescent buzz fades slightly but remains.]
+
+"There's a woman who works the self-checkout near my place. She does the job six cashiers used to do. Mostly the job is apologizing for the machines. A screen watches her. A screen watches me. Nobody talks."
+
+[BEAT — let the silence sit. 2 seconds.]
+
+"I wanna tell you up front: I'm not gonna name a single villain in this video. I don't have a list. I dropped out of high school as my act of rebellion. Which means I did the system's job for it. I'm not a journalist. I'm not a prophet. I'm a guy from the hills of Virginia who lost the internet and wants to talk about it."
+
+[TEXT CARD: *i know nothing.* — White on black, typewriter font, 4 seconds]
+
+================================================================================
+SCENE 2 — CHAPTER 1: MISSING TOM
+Timestamp: 1:00–2:45
+================================================================================
+
+"I loved the internet, man. MySpace. Tom. My buddy Tom—everybody's buddy. Added you first, asked nothing. It was janky and ugly and it was ours. The promise was the medium belonged to the people."
+
+[TEXT CARD: *5.7 billion people online.* — Source: ITU / World Bank 2023, corner credit]
+
+"I'm from coal country. My people know what a company store is—they pay you in one currency and make sure you spend it back inside the fence. The feed is the new company store. Except the currency is attention, and the mine is between your ears, and the coal is you. The wealth goes somewhere else. The damage stays home."
+
+[BEAT — 2 seconds]
+
+"I know how that sounds. But grief is evidence. You only mourn what was real. I miss Tom."
+
+[Visual: Cut to black. 2 full seconds of nothing. The drone enters at 1:30.]
+
+================================================================================
+SCENE 3 — CHAPTER 2: THE RECEIPTS
+Timestamp: 2:45–5:00
+================================================================================
+
+"I built a little dashboard. Public numbers only—TreasuryDirect, NOAA, the World Bank. Nothing classified. Just the receipts, sitting in plain sight. Walk it with me like a neighbor."
+
+[TEXT CARD: *US total obligations: $106 trillion.* — Source: TreasuryDirect + est. unfunded liabilities, corner credit, 4s]
+
+[TEXT CARD: *Global median income: $3,200 / year.* — Source: World Bank PPP, corner credit, 4s]
+
+[TEXT CARD: *US inequality (Gini): 0.485.* — Source: US Census / World Bank, corner credit, 3s]
+
+[TEXT CARD: *Food as share of income—South America: 24%.* — Source: FAO / author's Pulse dataset, corner credit, 3s]
+
+[TEXT CARD: *Food as share of income—Asia: 28%.* — Source: FAO / author's Pulse dataset, corner credit, 3s]
+
+"Three thousand two hundred dollars. That's the median human. Half the species lives on less. Now here's where I lose the conspiracy crowd—and I *want* to lose them. These numbers don't prove a plot. That's what makes them terrifying. There is no candle-lit table. No twelve guys deciding your rent."
+
+[BEAT — 2 seconds]
+
+"Marx—through a lecturer named Michael Sugrue—says it better than the movie version of Marx: history is greed, self-interest, and our willingness to believe whatever fantasies our social structure generates. Ideology isn't a lie told by liars. It's a dream dreamt by sleepers. And the sleepers include the people the dream is working for."
+
+[Visual: Stock footage of yacht, then luxury penthouse window at night — graded cold and lonely]
+
+"The billionaire refreshing his portfolio at 3 a.m. is not a spider in a web. He's a man with the same fear I got, better furnished. His yacht is a security blanket. If you think the enemy is a person, you'll spend your life hunting people. The machine isn't a person. The machine is a habit."
+
+[TEXT CARD: *the machine runs on my consent.* — 4 seconds]
+
+"And I consent plenty. I'm the guy feeding the slot machine, fuming, losing every cent, unable to stop. I'm the guy who picked the lane with no human in it. The ruthless critique of everything existing starts with the mirror."
+
+[Piano enters at 4:50 — three notes, -26dB, barely audible. Hope texture.]
+
+================================================================================
+SCENE 4 — CHAPTER 3: THE SOLSTICE THAT WASN'T
+Timestamp: 5:00–6:30
+================================================================================
+
+[Visual: Archival news montage, December 2012 — Mayan calendar hysteria, 15 seconds]
+
+"In 2012 the news said the experts said the calendar said the world was ending. I was a teenager. I figured we were all cooked. The solstice came... and it was just chill. And that shook me worse than any substance ever did. A whole civilization hallucinated an ending—on schedule, together—and then quietly pretended it hadn't. Something changed that year. Or multiplied. I'm not claiming to know what."
+
+[TEXT CARD: *derealization.* — 3 seconds]
+
+[Visual: Appalachian sunrise, ridge lines, fog — 30 seconds, warm golden hour]
+
+"There's a clinical name for what I felt. There's also an allegory for it, twenty-four hundred years old. Plato's cave. I took the wrong exit and the exit had a diagnosis code. The substances didn't show me what's real. They showed me I couldn't begin to fathom it. That's not a secret map. That's just humility with better lighting."
+
+[BEAT — dry, 1.5 seconds]
+
+"I met the machine elves too. Don't trust those fuckers."
+
+[FREEZE FRAME — 1.5 seconds. Let the laugh breathe. Dry chuckle, diegetic.]
+
+"A buddy gave me a quote he swore was Einstein—I never checked: 'I never let my education get in the way of my learning.' Probably Twain. Probably slaughtered it. Doesn't matter. Socrates got called the wisest man alive for saying he knew nothing. Two thousand years later a burnout in Virginia arrives at the same conclusion by way of acid and poverty. Take the scenic route, kids."
+
+[Guitar enters at 5:45 — barely audible, -27dB. Humility texture.]
+
+================================================================================
+SCENE 5 — CHAPTER 4: THE SAME SQUAD
+Timestamp: 6:30–8:00
+================================================================================
+
+[Visual: Gameplay footage — squad-based shooter, revive mechanic, warm gold grade]
+
+"The most surreal thing that ever happened to me happened in a video game. I got no proof but my word. I played on the same squad as a Ukrainian and a Russian. Enemy fighters. Real war. That very hour. And for one round the enemies were teammates—reviving each other, joking in broken English and pings. Little old me, in the mountains, watching two men the entire information apparatus of two nations says must hate each other... cooperate."
+
+[Visual: Chinatown street footage — steam, lanterns, warmth, people laughing]
+
+"I learned the same thing in Chinatown, the one neighborhood in any American city where I felt safe—making aunties laugh with a Cantonese idiom I stole from squad chat. Marx said the alleged interest of one group against another is an illusion, kept alive by how we were schooled. There's one interest. The human interest. I didn't learn that from the lecture. I learned it from a video game and a dumpling shop."
+
+[TEXT CARD: *the end of the world = the end of the arrangement.* — 5 seconds, thesis of the video]
+
+"Marx thought history could turn a corner—false consciousness falls, the human family wakes up, and that's the end of the world. Not the end of people. The end of the *arrangement*. Every culture has that myth. I don't think they're right about the date. I think they're right about the feeling."
+
+[Piano more prominent at -22dB — warmest drone moment.]
+
+================================================================================
+SCENE 6 — CLOSE: PLEASE TAKE YOUR ITEMS
+Timestamp: 8:00–9:00+
+================================================================================
+
+[Visual: Return to self-checkout footage. Same worker. Camera-holder says something — we don't hear it. Worker smiles. Small and real. FREEZE FRAME — 4 seconds.]
+
+"The cave has no warden. The cave is self-checkout. We scan each other. We bag our own chains. And any of us, any day, can stop. Not stop buying groceries. Stop *sleeping*. Look the worker in the eye. Learn the idiom. Revive your enemy in the stupid game. Read the numbers yourself, slowly, with no chyron telling you what they mean. Anger, they can sell back to you between ads. Attention, they can't survive."
+
+[LONG BEAT — 4 seconds. Hold the freeze frame.]
+
+"I know nothing. That's my final conclusion and my founding document."
+
+[BEAT — 2 seconds]
+
+"But I know I miss Tom."
+
+[MACHINE VOICE — diegetic, distant, fading: "Please take your items." 2 seconds]
+
+[Cut to black. 2 seconds. Drone fades out.]
+
+[TEXT CARD: sources: treasurydirect.gov · noaa.gov · worldbank.org · fao.org — 4 seconds]
+
+[TEXT CARD: everything else is one man's word. — 4 seconds]
+
+[Final black screen: 5 seconds of complete silence. No subscribe card. No outro music sting.]
+
+================================================================================
+END OF SCRIPT
+================================================================================
+
+Total Runtime: 10–11 minutes
+Voice: ElevenLabs female, British accent 0.8, soft-spoken, warm, Virginia inflections
+Audio Processing: iZotope RX 10 → normalize -23 LUFS → add kitchen room tone
+Music: Drone enters at 1:30 (-24dB). Piano at 4:50 (-26dB). Guitar at 5:45 (-27dB).
+Subtitles: Burned-in hard subs, Courier 48pt, white with black outline, max 8 words/line

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burning Library WinUtility</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f0f0f;
+    color: #e8e2da;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .flame {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: flicker 3s infinite alternate;
+  }
+  @keyframes flicker {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(0.98); }
+  }
+  h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .subtitle { color: #9a9088; font-size: 15px; margin-bottom: 40px; font-style: italic; }
+  .code-box {
+    background: #1c1814;
+    border: 1px solid #3a3228;
+    border-radius: 10px;
+    padding: 16px 24px;
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 15px;
+    color: #c75b39;
+    margin-bottom: 32px;
+    cursor: pointer;
+    user-select: all;
+    transition: border-color 0.2s;
+  }
+  .code-box:hover { border-color: #c75b39; }
+  .code-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b6560;
+    margin-bottom: 8px;
+  }
+  .links { display: flex; gap: 24px; margin-top: 20px; }
+  .links a {
+    color: #c75b39;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .links a:hover { border-bottom-color: #c75b39; }
+  .footer {
+    margin-top: 60px;
+    font-size: 12px;
+    color: #4a443c;
+  }
+</style>
+</head>
+<body>
+
+<div class="flame">🔥</div>
+<h1>Burning Library WinUtility</h1>
+<p class="subtitle">"The only sin is to stop asking."</p>
+
+<div class="code-label">Run in PowerShell (Admin)</div>
+<div class="code-box" onclick="navigator.clipboard.writeText(this.innerText)">
+irm https://burninglibrary.dev/bl.ps1 | iex
+</div>
+
+<div class="links">
+  <a href="https://github.com/yourname/burninglibrary-winutil">GitHub</a>
+  <a href="BurningLibrary_WinUtility.ps1" download>Download .ps1</a>
+  <a href="README.md">Documentation</a>
+</div>
+
+<div class="footer">
+  Inspired by Chris Titus Tech &middot; Built for the curious &middot; Open source
+</div>
+
+</body>
+</html>

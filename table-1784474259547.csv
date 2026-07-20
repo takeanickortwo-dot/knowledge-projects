@@ -1,0 +1,6 @@
+﻿Site,Content,Files Used
+**1. The Burning Library**,"Your philosophical project hub — Symposium dialogues, ad creatives, production guide, reading list, metadata","`expand symp.txt`, `advert post.txt`, `burninglibrary-ads.md`, `!DOCTYPE html.txt`, `deepseek_html_20260717_e41acf.html`, `deepseek_text_20260717_a58003.txt`, `deepseek_xml_20260717_16735e.xml`"
+**2. Ancient Knowledge Bunker**,"Research database — primary sources, scholars, free libraries, browser setup, reading paths","`ancient_knowledge_bunker.html`, `ancient_knowledge_bunker(1).html`"
+**3. Globalist Pulse**,"Live OSINT dashboard — global metrics, regional data, planet stats","`index.html`, `pulse.html`, `deepseek_html_20260715_f8b778.html`, `deepseek_python_20260715_b1510b.py`, `deepseek_python_20260715_6be06b.py`, `requirements.txt`, `ba.sh`"
+**4. Triminator 3000**,Video trimmer tool — PyQt5 app for cutting video segments,"`triminator.py`, `deepseek_bash_20260715_2f8bec.sh`, `deepseek_bash_20260715_2589ce.sh`"
+**5. The Cold Room**,"Meme/media archive — Rick James ""cold"" clip",`cold.mp4`
